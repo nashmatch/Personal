@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Couch to 5K",
+    "slug": "couch-to-5k",
+    "scheme": "couchto5k",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.yourname.couchto5k",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Couch to 5K uses your location to track your distance, pace and route while you run.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Couch to 5K keeps tracking your run while your phone is locked or the app is in the background, so your distance and route stay accurate.",
+        "NSLocationAlwaysUsageDescription": "Couch to 5K keeps tracking your run while your phone is locked or the app is in the background, so your distance and route stay accurate.",
+        "UIBackgroundModes": ["audio", "location"]
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "isIosBackgroundLocationEnabled": true,
+          "locationAlwaysAndWhenInUsePermission": "Couch to 5K keeps tracking your run while your phone is locked or the app is in the background, so your distance and route stay accurate.",
+          "locationWhenInUsePermission": "Couch to 5K uses your location to track your distance, pace and route while you run."
+        }
+      ],
+      ["expo-audio", { "microphonePermission": false }],
+      "expo-dev-client"
+    ]
+  }
+}
